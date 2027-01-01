@@ -2,7 +2,7 @@
   <div ref="el" class="k-menu" :style="getStyle()">
     <template v-for="item of ctx.internal.menus[id]">
       <div class="k-menu-separator" v-if="item.id === '@separator'"></div>
-      <menu-item v-else v-bind="{ prefix: id, ...item }"></menu-item>
+      <menu-item v-else v-bind="{ prefix: id, menuData: props.data, ...item }"></menu-item>
     </template>
   </div>
 </template>
