@@ -49,6 +49,7 @@ type Flatten<S extends {}> = Intersect<{
 
 export interface ActiveMenu {
   id: string
+  data?: unknown
   relative: {
     left: number
     top: number
@@ -60,11 +61,11 @@ export interface ActiveMenu {
 export function useMenu<K extends keyof ActionContext>(id: K) {
   const ctx = useContext()
   return (event: MouseEvent, value: MaybeRefOrGetter<ActionContext[K]>) => {
-    ctx.define(id, value)
     event.preventDefault()
     const { clientX, clientY } = event
     ctx.internal.activeMenus.splice(0, Infinity, {
       id,
+      data: value,
       relative: {
         left: clientX,
         top: clientY,
